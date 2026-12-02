@@ -85,6 +85,16 @@ header a:not(.btn), .hero a:not(.btn) {
 }
 header a:not(.btn):hover, .hero a:not(.btn):hover { background: var(--red-dark); }
 
+/* Full-screen landing: the hero fills the whole screen, then the link scrolls down */
+header:not(.page-header), .hero {
+  min-height: 100vh;
+  min-height: 100svh;        /* fits phone screens properly */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;   /* centers the text vertically */
+  align-items: flex-start;
+}
+
 /* Use on inner pages: <header class="page-header"> for a shorter banner */
 .page-header { padding-block: 2.5rem; border-bottom-width: 6px; }
 .page-header h1 { font-size: clamp(2rem, 6vw, 3.25rem); }
@@ -148,6 +158,7 @@ footer { padding: 2rem var(--gutter); background: var(--black); color: #bdbdbd; 
 
 @media (max-width: 36rem) {
   header a:not(.btn), .hero a:not(.btn) { display: block; text-align: center; }
+  header:not(.page-header) a:not(.btn), .hero a:not(.btn) { align-self: stretch; }
   article, .card { padding: 1.25rem 1.1rem 1.25rem 1.4rem; }
   article:hover, .card:hover { box-shadow: none; }
   .site-nav ul { gap: 0.9rem; }
