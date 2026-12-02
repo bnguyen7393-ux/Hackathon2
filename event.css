@@ -1,0 +1,105 @@
+.event-hero {
+  min-height: 0;
+  padding-block: clamp(3rem, 8vw, 5.5rem);
+  background:
+    radial-gradient(40rem 24rem at 90% 15%, rgba(166, 25, 46, 0.35), transparent 70%),
+    #090909;
+}
+
+.event-hero .eyebrow { margin: 0 0 0.85rem; }
+.event-hero h1 { max-width: 13ch; font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1.02; }
+.event-hero h1::after { display: none; }
+.event-hero p:last-child { margin: 1rem 0 0; max-width: 38ch; white-space: normal; font-size: clamp(1rem, 2.5vw, 1.2rem); }
+
+.eyebrow {
+  color: #dedede;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.eyebrow--red { color: var(--red); }
+
+.event-main { width: min(100% - 2 * var(--gutter), 72rem); }
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.section-heading .eyebrow { margin: 0 0 0.35rem; }
+.section-heading h2 { margin: 0; }
+.section-note { margin: 0 0 0.3rem; color: var(--ink-soft); }
+.event-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.event-card {
+  display: block;
+  margin: 0;
+  padding: 1.25rem;
+  border-top: 3px solid var(--red);
+}
+.event-card::before { display: none; }
+.event-card:hover { border-color: var(--red); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); }
+.event-summary {
+  display: grid;
+  grid-template-columns: 3.75rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  list-style: none;
+  cursor: pointer;
+}
+.event-summary::-webkit-details-marker { display: none; }
+.event-summary:focus-visible { border-radius: 0.25rem; }
+.event-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: start;
+  padding: 0.55rem 0.35rem;
+  border-radius: 0.75rem;
+  background: var(--red-tint);
+  color: var(--red-dark);
+  line-height: 1;
+}
+.event-date span { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; }
+.event-date strong { margin-top: 0.3rem; font-size: 1.65rem; }
+.event-preview { display: block; min-width: 0; }
+.event-content { min-width: 0; }
+.event-title { display: block; margin-top: 0.35rem; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+.expand-prompt { display: flex; align-items: center; justify-content: space-between; margin-top: 0.75rem; color: var(--red-dark); font-size: 0.85rem; font-weight: 700; }
+.expand-prompt span { font-size: 1.2rem; transition: transform 0.15s; }
+.event-card[open] .expand-prompt span { transform: rotate(180deg); }
+.event-content { margin: 1rem 0 0 calc(3.75rem + 1rem); }
+.event-description { margin: 0.55rem 0 1rem; color: var(--ink-soft); font-size: 0.95rem; }
+.event-details { display: grid; gap: 0.55rem; margin: 0 0 1.1rem; }
+.event-details div { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.5rem; }
+.event-details dt { color: var(--ink-soft); font-size: 0.82rem; }
+.event-details dd { margin: 0; font-size: 0.88rem; font-weight: 700; overflow-wrap: anywhere; }
+.event-rsvp { gap: 0.55rem; }
+
+.rsvp-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(18rem, 1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  margin-top: 4rem;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border-radius: var(--radius);
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+.rsvp-copy .eyebrow { margin: 0 0 0.4rem; }
+.rsvp-copy h2 { margin-bottom: 0.75rem; }
+.rsvp-copy > p:last-child { margin: 0; color: var(--ink-soft); }
+.rsvp-form .btn { margin-top: 1.25rem; }
+.form-note { margin: 0.9rem 0 0; color: var(--ink-soft); font-size: 0.82rem; }
+.form-note--attention { color: var(--red-dark); font-weight: 700; }
+
+@media (max-width: 40rem) {
+  .site-nav .container { flex-wrap: wrap; padding-block: 0.75rem; }
+  .site-nav ul { width: 100%; justify-content: space-between; }
+  .section-heading { align-items: start; flex-direction: column; }
+  .rsvp-section { grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+  .event-card { padding: 1rem; }
+  .event-summary { grid-template-columns: 3.25rem minmax(0, 1fr); gap: 0.75rem; }
+  .event-content { margin-left: 4rem; }
+}
