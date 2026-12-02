@@ -1,0 +1,125 @@
+/* =====================================================
+   Fowler Connect | main.css (shared by every page)
+   SDSU colors: red, black, white
+   Sections:
+     1. Tokens      4. Navigation     7. Cards + tags
+     2. Base        5. Hero / headers 8. Forms
+     3. Layout      6. Buttons        9. Footer + responsive
+   Page-specific styles go in their own file (e.g. event.css),
+   linked AFTER main.css.
+   ===================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap");
+
+/* ---------- 1. Tokens: change colors and sizes here only ---------- */
+:root {
+  --red: #a6192e;
+  --red-dark: #7d1222;
+  --red-tint: #fbeaec;
+  --black: #000;
+  --white: #fff;
+  --ink-soft: #505050;
+  --line: #e6e6e6;
+  --page: #f6f6f7;
+
+  --font: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 16px;
+  --width: 56rem;      /* content width */
+  --gutter: 1.25rem;   /* side padding */
+
+  --hero-image: url("images/fowler.jpg");  /* change the file name here */
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  line-height: 1.55;
+  color: var(--black);
+  background: var(--page);
+}
+img { max-width: 100%; display: block; }
+a { color: var(--red); }
+h1, h2, h3 { margin: 0; letter-spacing: -0.02em; }
+section { scroll-margin-top: 1rem; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+/* ---------- 3. Layout ---------- */
+main, .container {
+  width: min(100% - 2 * var(--gutter), var(--width));
+  margin-inline: auto;
+}
+main { padding-block: 3rem 4rem; }
+section h2 { margin-bottom: 1.5rem; font-size: clamp(1.6rem, 4vw, 2.25rem); font-weight: 800; }
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+.stack > * + * { margin-top: 1rem; }
+
+/* ---------- 4. Navigation (add <nav class="site-nav"> to each page) ---------- */
+.site-nav { background: var(--black); color: var(--white); }
+.site-nav .container {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; min-height: 3.75rem;
+}
+.site-nav .brand { font-weight: 900; font-stretch: 75%; font-size: 1.35rem; color: var(--white); text-decoration: none; }
+.site-nav ul { display: flex; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.site-nav a:not(.brand) { color: var(--white); text-decoration: none; font-weight: 600; }
+.site-nav a:not(.brand):hover,
+.site-nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 3px; text-underline-offset: 8px; }
+
+/* ---------- 5. Hero (<header> or .hero) + smaller page header ---------- */
+header, .hero {
+  background: var(--black);
+  color: var(--white);
+  padding: clamp(3rem, 10vw, 6rem) max(var(--gutter), calc((100% - var(--width)) / 2)) clamp(3rem, 8vw, 5rem);
+  border-bottom: 8px solid var(--red);
+}
+header h1, .hero h1 {
+  font-size: clamp(2.75rem, 10vw, 6rem);
+  font-weight: 900; font-stretch: 70%; line-height: 0.95;
+}
+header p, .hero p { margin: 1.25rem 0 2rem; max-width: 32ch; font-size: 1.25rem; color: #d6d6d6; }
+header a:not(.btn), .hero a:not(.btn) {
+  display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px;
+  background: var(--red); color: var(--white); font-weight: 700; text-decoration: none;
+  transition: background 0.15s;
+}
+header a:not(.btn):hover, .hero a:not(.btn):hover { background: var(--red-dark); }
+
+/* Full-screen landing: photo background, everything centered */
+header:not(.page-header), .hero {
+  min-height: 100vh;
+  min-height: 100svh;        /* fits phone screens properly */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;   /* centers vertically */
+  align-items: center;       /* centers horizontally */
+  text-align: center;
+  background-color: var(--black);
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.78)),  /* dark layer for readable text */
+    var(--hero-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+header:not(.page-header) h1, .hero h1 { text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5); }
+header:not(.page-header) p, .hero p {
+  margin-inline: auto;
+  max-width: none;           /* no width limit, so the tagline isn't forced to wrap */
+  white-space: nowrap;       /* keeps the tagline on one straight line */
+}
+header:not(.page-header) a:not(.btn), .hero a:not(.btn) { padding: 0.95rem 2.2rem; font-size: 1.1rem; }
+
+/* Use on inner pages: <header class="page-header"> for a shorter banner */
+.page-header { padding-block: 2.5rem; border-bottom-width: 6px; }
+.page-header h1 { font-size: clamp(2rem, 6vw, 3.25rem); }
+.page-header p { margin: 0.75rem 0 0; }
+
+/* ---------- 6. Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0.7rem 1.4rem; border: 2px solid var(--red); border-radius: 999px;
+  background: var(--red); color: var(--white);
+  font:
