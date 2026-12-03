@@ -33,8 +33,9 @@ const EVENTS = {
 };
 
 const PUBLIC_FILES = {
-  "/": ["home.html", "text/html; charset=utf-8"],
-  "/home.html": ["home.html", "text/html; charset=utf-8"],
+  "/": ["index.html", "text/html; charset=utf-8"],
+  "/index.html": ["index.html", "text/html; charset=utf-8"],
+  "/home.html": ["index.html", "text/html; charset=utf-8"],
   "/event.html": ["event.html", "text/html; charset=utf-8"],
   "/main.css": ["main.css", "text/css; charset=utf-8"],
   "/event.css": ["event.css", "text/css; charset=utf-8"],

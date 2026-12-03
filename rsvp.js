@@ -1,5 +1,8 @@
 "use strict";
 
+const unavailableServiceMessage =
+  "The RSVP service is missing from this Netlify deploy. Deploy the site with its Netlify Function, then refresh. For local testing, run `node server.js`.";
+
 const events = {
   "startup-stories": {
     title: "Startup Stories",
@@ -58,24 +61,18 @@ if (eventChoice && rsvpForm && rsvpMessage && calendarDownload && submitButton) 
       });
       const contentType = response.headers.get("content-type") || "";
       if (!contentType.includes("application/json")) {
-        throw new Error(
-          "The RSVP server did not respond. Run `node server.js` in the project folder, then open http://localhost:3000/event.html.",
-        );
+        throw new Error(unavailableServiceMessage);
       }
 
       let result;
       try {
         result = await response.json();
       } catch {
-        throw new Error(
-          "The RSVP server returned an invalid response. Run `node server.js` in the project folder, then open http://localhost:3000/event.html.",
-        );
+        throw new Error("The RSVP service returned an invalid response. Please retry after the site deploy completes.");
       }
 
       if (!result || typeof result !== "object") {
-        throw new Error(
-          "The RSVP server returned an invalid response. Run `node server.js` in the project folder, then open http://localhost:3000/event.html.",
-        );
+        throw new Error("The RSVP service returned an invalid response. Please retry after the site deploy completes.");
       }
 
       if (!response.ok || !result.registered) {
@@ -90,7 +87,7 @@ if (eventChoice && rsvpForm && rsvpMessage && calendarDownload && submitButton) 
         : "Your RSVP is saved, but the confirmation email could not be sent. You can still download the calendar invite.";
     } catch (error) {
       rsvpMessage.textContent = error instanceof TypeError
-        ? "The RSVP server could not be reached. Run `node server.js` in the project folder, then open http://localhost:3000/event.html."
+        ? unavailableServiceMessage
         : error instanceof Error
           ? error.message
           : "Your RSVP could not be saved. Please try again.";
