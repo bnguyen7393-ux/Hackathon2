@@ -91,6 +91,8 @@
 .rsvp-copy h2 { margin-bottom: 0.75rem; }
 .rsvp-copy > p:last-child { margin: 0; color: var(--ink-soft); }
 .rsvp-form .btn { margin-top: 1.25rem; }
+.rsvp-form #calendar-download[hidden] { display: none; }
+.rsvp-form button:disabled { cursor: wait; opacity: 0.65; }
 .form-note { margin: 0.9rem 0 0; color: var(--ink-soft); font-size: 0.82rem; }
 .form-note--attention { color: var(--red-dark); font-weight: 700; }
 

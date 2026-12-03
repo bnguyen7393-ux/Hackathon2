@@ -40,7 +40,7 @@
       <div class="event-grid">
         <details class="event-card">
           <summary class="event-summary">
-            <span class="event-date" aria-label="December 3">
+            <span class="event-date" aria-label="December 3, 2026">
               <span>DEC</span>
               <strong>03</strong>
             </span>
@@ -53,17 +53,17 @@
           <div class="event-content">
             <p class="event-description">Meet SDSU founders and students building new ideas. Hear how they got started and what they learned along the way.</p>
             <dl class="event-details">
-              <div><dt>Date</dt><dd>December 3</dd></div>
-              <div><dt>Time</dt><dd>5:30 PM</dd></div>
+              <div><dt>Date</dt><dd>December 3, 2026</dd></div>
+              <div><dt>Time</dt><dd>5:30 PM PT</dd></div>
               <div><dt>Location</dt><dd>Lamden Hall</dd></div>
             </dl>
-            <a class="btn event-rsvp" href="#rsvp" data-event="Startup Stories">RSVP <span aria-hidden="true">→</span></a>
+            <a class="btn event-rsvp" href="#rsvp" data-event-id="startup-stories">RSVP <span aria-hidden="true">→</span></a>
           </div>
         </details>
 
         <details class="event-card">
           <summary class="event-summary">
-            <span class="event-date" aria-label="December 10">
+            <span class="event-date" aria-label="December 10, 2026">
               <span>DEC</span>
               <strong>10</strong>
             </span>
@@ -76,17 +76,17 @@
           <div class="event-content">
             <p class="event-description">Connect with Fowler alumni and fellow students. Build your network and hear where a business degree can take you.</p>
             <dl class="event-details">
-              <div><dt>Date</dt><dd>December 10</dd></div>
-              <div><dt>Time</dt><dd>6:00 PM</dd></div>
+              <div><dt>Date</dt><dd>December 10, 2026</dd></div>
+              <div><dt>Time</dt><dd>6:00 PM PT</dd></div>
               <div><dt>Location</dt><dd>Parma Payne Goodall Alumni Center</dd></div>
             </dl>
-            <a class="btn event-rsvp" href="#rsvp" data-event="Business Alumni Mixer">RSVP <span aria-hidden="true">→</span></a>
+            <a class="btn event-rsvp" href="#rsvp" data-event-id="business-alumni-mixer">RSVP <span aria-hidden="true">→</span></a>
           </div>
         </details>
 
         <details class="event-card">
           <summary class="event-summary">
-            <span class="event-date" aria-label="December 15">
+            <span class="event-date" aria-label="December 15, 2026">
               <span>DEC</span>
               <strong>15</strong>
             </span>
@@ -99,11 +99,11 @@
           <div class="event-content">
             <p class="event-description">Practice introductions and meet local business professionals. Leave with more confidence for your next networking opportunity.</p>
             <dl class="event-details">
-              <div><dt>Date</dt><dd>December 15</dd></div>
-              <div><dt>Time</dt><dd>4:00 PM</dd></div>
+              <div><dt>Date</dt><dd>December 15, 2026</dd></div>
+              <div><dt>Time</dt><dd>4:00 PM PT</dd></div>
               <div><dt>Location</dt><dd>Lamden Hall</dd></div>
             </dl>
-            <a class="btn event-rsvp" href="#rsvp" data-event="Career Connections Workshop">RSVP <span aria-hidden="true">→</span></a>
+            <a class="btn event-rsvp" href="#rsvp" data-event-id="career-connections-workshop">RSVP <span aria-hidden="true">→</span></a>
           </div>
         </details>
       </div>
@@ -113,16 +113,16 @@
       <div class="rsvp-copy">
         <p class="eyebrow eyebrow--red">Save your spot</p>
         <h2 id="rsvp-title">RSVP for an event</h2>
-        <p>Choose an event and add your details to prepare your RSVP.</p>
+        <p>Choose an event and add your details to save your spot.</p>
       </div>
       <form class="rsvp-form" id="rsvp-form">
         <div class="field">
           <label for="event-choice">Event</label>
           <select id="event-choice" name="event" required>
             <option value="">Select an event</option>
-            <option>Startup Stories</option>
-            <option>Business Alumni Mixer</option>
-            <option>Career Connections Workshop</option>
+            <option value="startup-stories">Startup Stories</option>
+            <option value="business-alumni-mixer">Business Alumni Mixer</option>
+            <option value="career-connections-workshop">Career Connections Workshop</option>
           </select>
         </div>
         <div class="field">
@@ -133,8 +133,9 @@
           <label for="guest-email">Email address</label>
           <input id="guest-email" name="email" type="email" autocomplete="email" required>
         </div>
-        <button class="btn" type="submit">Continue RSVP <span aria-hidden="true">→</span></button>
-        <p class="form-note" id="rsvp-message" role="status">RSVP preview only — this page isn't connected to event registration.</p>
+        <button class="btn" type="submit">Save my RSVP <span aria-hidden="true">→</span></button>
+        <button class="btn btn--outline" id="calendar-download" type="button" hidden>Download calendar invite</button>
+        <p class="form-note" id="rsvp-message" role="status" aria-live="polite">Submit your details to save your RSVP and receive a confirmation email with a calendar invite.</p>
       </form>
     </section>
   </main>
@@ -143,21 +144,6 @@
     <p>Fowler Connect · San Diego State University</p>
   </footer>
 
-  <script>
-    const eventChoice = document.querySelector("#event-choice");
-    const rsvpMessage = document.querySelector("#rsvp-message");
-
-    document.querySelectorAll(".event-rsvp").forEach((link) => {
-      link.addEventListener("click", () => {
-        eventChoice.value = link.dataset.event;
-      });
-    });
-
-    document.querySelector("#rsvp-form").addEventListener("submit", (event) => {
-      event.preventDefault();
-      rsvpMessage.textContent = "Your details are ready, but this preview can't submit an RSVP. Please check the event organizer's registration page.";
-      rsvpMessage.classList.add("form-note--attention");
-    });
-  </script>
+  <script src="rsvp.js" defer></script>
 </body>
 </html>
