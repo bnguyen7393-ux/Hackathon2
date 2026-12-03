@@ -56,7 +56,27 @@ if (eventChoice && rsvpForm && rsvpMessage && calendarDownload && submitButton) 
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(Object.fromEntries(new FormData(rsvpForm))),
       });
-      const result = await response.json();
+      const contentType = response.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        throw new Error(
+          "The RSVP server did not respond. Run `node server.js` in the project folder, then open http://localhost:3000/event.html.",
+        );
+      }
+
+      let result;
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error(
+          "The RSVP server returned an invalid response. Run `node server.js` in the project folder, then open http://localhost:3000/event.html.",
+        );
+      }
+
+      if (!result || typeof result !== "object") {
+        throw new Error(
+          "The RSVP server returned an invalid response. Run `node server.js` in the project folder, then open http://localhost:3000/event.html.",
+        );
+      }
 
       if (!response.ok || !result.registered) {
         throw new Error(result.error || "Your RSVP could not be saved. Please try again.");
@@ -69,9 +89,11 @@ if (eventChoice && rsvpForm && rsvpMessage && calendarDownload && submitButton) 
         ? "Your RSVP is saved. A confirmation email with a calendar invite is on its way."
         : "Your RSVP is saved, but the confirmation email could not be sent. You can still download the calendar invite.";
     } catch (error) {
-      rsvpMessage.textContent = error instanceof Error
-        ? error.message
-        : "Your RSVP could not be saved. Please try again.";
+      rsvpMessage.textContent = error instanceof TypeError
+        ? "The RSVP server could not be reached. Run `node server.js` in the project folder, then open http://localhost:3000/event.html."
+        : error instanceof Error
+          ? error.message
+          : "Your RSVP could not be saved. Please try again.";
       rsvpMessage.classList.add("form-note--attention");
     } finally {
       submitButton.disabled = false;
