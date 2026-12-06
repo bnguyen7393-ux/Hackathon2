@@ -1,17 +1,13 @@
 # Fowler Connect RSVP
 
-## Run locally
+## Netlify Forms
 
-The local RSVP server requires Node.js 18 or newer. From this folder, run `node server.js` and open `http://localhost:3000/event.html`. Local RSVP records are appended to `data/rsvps.jsonl`; that private file is excluded from Git and from the Netlify publish directory.
+The RSVP form is a native HTML `POST` form with Netlify form detection enabled. Submissions appear in the site's Netlify dashboard under **Forms**. The build publishes only the public HTML, CSS, and JavaScript files in `dist/`.
 
-## Deploy to Netlify
+Deploy this project to the Netlify site with form detection enabled. In the Netlify dashboard, open **Forms** to review submissions. To get an email when a new RSVP arrives, add a form submission email notification in the site's form notification settings.
 
-Netlify runs the RSVP endpoint as a function and stores registrations in Netlify Blobs. The build copies only public HTML, CSS, and JavaScript files into `dist/`, so the local RSVP data, server code, and tests are not published. Deploy from this project folder through a Git-connected Netlify site or the Netlify CLI; a static drag-and-drop deploy does not publish functions.
+The success page confirms submission to the registrant. Netlify's form notification is sent to the configured site owner/organizer; Netlify Forms does not automatically send a confirmation email to the registrant. The selected event's calendar invite can be downloaded from the form before submitting.
 
-Set `RESEND_API_KEY` and `EMAIL_FROM` in the Netlify site's environment variables. Create a Resend API key and verify the sender address first. Without both settings, RSVPs are saved, but the page reports that the confirmation email could not be sent; a calendar invite remains downloadable.
+To build locally, use Node.js 22.12 or newer and run `node build.js`. A local static preview does not store form submissions; Netlify must process the deployed form.
 
-To deploy manually from PowerShell, run `npx.cmd netlify-cli@latest login`, then `npx.cmd netlify-cli@latest link` and select the existing `shiny-fairy-034b45` site. Finally run `npx.cmd netlify-cli@latest deploy --build --prod`. The build output excludes local `data/` records.
-
-Events use Pacific time and the confirmed December 2026 dates. Calendar invites are attached to confirmation emails and can also be downloaded from the page after registering.
-
-Run the API tests with `node --test`.
+Events use Pacific time and the confirmed December 2026 dates. Run the project checks with `node --test`.

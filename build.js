@@ -6,6 +6,7 @@ const path = require("node:path");
 const publicFiles = [
   "index.html",
   "event.html",
+  "success.html",
   "main.css",
   "event.css",
   "rsvp.js",

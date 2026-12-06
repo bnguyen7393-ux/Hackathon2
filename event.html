@@ -113,9 +113,13 @@
       <div class="rsvp-copy">
         <p class="eyebrow eyebrow--red">Save your spot</p>
         <h2 id="rsvp-title">RSVP for an event</h2>
-        <p>Choose an event and add your details to save your spot.</p>
+        <p>Choose an event and submit your details to save your spot.</p>
       </div>
-      <form class="rsvp-form" id="rsvp-form">
+      <form class="rsvp-form" id="rsvp-form" name="rsvp" method="POST" action="/success.html" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="rsvp">
+        <p hidden>
+          <label>Leave this field empty: <input name="bot-field"></label>
+        </p>
         <div class="field">
           <label for="event-choice">Event</label>
           <select id="event-choice" name="event" required>
@@ -133,9 +137,9 @@
           <label for="guest-email">Email address</label>
           <input id="guest-email" name="email" type="email" autocomplete="email" required>
         </div>
-        <button class="btn" type="submit">Save my RSVP <span aria-hidden="true">→</span></button>
         <button class="btn btn--outline" id="calendar-download" type="button" hidden>Download calendar invite</button>
-        <p class="form-note" id="rsvp-message" role="status" aria-live="polite">Submit your details to save your RSVP and receive a confirmation email with a calendar invite.</p>
+        <button class="btn" type="submit">Save my RSVP <span aria-hidden="true">→</span></button>
+        <p class="form-note" id="rsvp-message" role="status" aria-live="polite">Your RSVP is submitted securely to Netlify Forms. You can download the event calendar invite after selecting an event.</p>
       </form>
     </section>
   </main>

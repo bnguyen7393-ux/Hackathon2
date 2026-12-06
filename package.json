@@ -7,10 +7,6 @@
   },
   "scripts": {
     "build": "node build.js",
-    "start": "node server.js",
     "test": "node --test"
-  },
-  "dependencies": {
-    "@netlify/blobs": "^11.1.12"
   }
 }

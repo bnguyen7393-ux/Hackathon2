@@ -1,8 +1,5 @@
 "use strict";
 
-const unavailableServiceMessage =
-  "The RSVP service is missing from this Netlify deploy. Deploy the site with its Netlify Function, then refresh. For local testing, run `node server.js`.";
-
 const events = {
   "startup-stories": {
     title: "Startup Stories",
@@ -25,85 +22,31 @@ const events = {
 };
 
 const eventChoice = document.querySelector("#event-choice");
-const rsvpForm = document.querySelector("#rsvp-form");
-const rsvpMessage = document.querySelector("#rsvp-message");
 const calendarDownload = document.querySelector("#calendar-download");
-const submitButton = rsvpForm?.querySelector('[type="submit"]');
-let confirmedEventId = null;
+let selectedEventId = eventChoice?.value || "";
 
-if (eventChoice && rsvpForm && rsvpMessage && calendarDownload && submitButton) {
+if (eventChoice && calendarDownload) {
   document.querySelectorAll(".event-rsvp[data-event-id]").forEach((link) => {
     link.addEventListener("click", () => {
       eventChoice.value = link.dataset.eventId;
-      resetConfirmation();
+      updateCalendarButton();
     });
   });
 
-  eventChoice.addEventListener("change", resetConfirmation);
+  eventChoice.addEventListener("change", updateCalendarButton);
 
   calendarDownload.addEventListener("click", () => {
-    if (confirmedEventId && events[confirmedEventId]) {
-      downloadCalendarInvite(events[confirmedEventId]);
+    if (selectedEventId && events[selectedEventId]) {
+      downloadCalendarInvite(events[selectedEventId]);
     }
   });
 
-  rsvpForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    resetConfirmation();
-    submitButton.disabled = true;
-    rsvpMessage.textContent = "Saving your RSVP…";
-
-    try {
-      const response = await fetch("/api/rsvps", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(rsvpForm))),
-      });
-      const contentType = response.headers.get("content-type") || "";
-      if (!contentType.includes("application/json")) {
-        throw new Error(unavailableServiceMessage);
-      }
-
-      let result;
-      try {
-        result = await response.json();
-      } catch {
-        throw new Error("The RSVP service returned an invalid response. Please retry after the site deploy completes.");
-      }
-
-      if (!result || typeof result !== "object") {
-        throw new Error("The RSVP service returned an invalid response. Please retry after the site deploy completes.");
-      }
-
-      if (!response.ok || !result.registered) {
-        throw new Error(result.error || "Your RSVP could not be saved. Please try again.");
-      }
-
-      confirmedEventId = result.eventId;
-      calendarDownload.hidden = false;
-      rsvpMessage.classList.toggle("form-note--attention", !result.confirmationEmailSent);
-      rsvpMessage.textContent = result.confirmationEmailSent
-        ? "Your RSVP is saved. A confirmation email with a calendar invite is on its way."
-        : "Your RSVP is saved, but the confirmation email could not be sent. You can still download the calendar invite.";
-    } catch (error) {
-      rsvpMessage.textContent = error instanceof TypeError
-        ? unavailableServiceMessage
-        : error instanceof Error
-          ? error.message
-          : "Your RSVP could not be saved. Please try again.";
-      rsvpMessage.classList.add("form-note--attention");
-    } finally {
-      submitButton.disabled = false;
-    }
-  });
+  updateCalendarButton();
 }
 
-function resetConfirmation() {
-  confirmedEventId = null;
-  calendarDownload.hidden = true;
-  rsvpMessage.classList.remove("form-note--attention");
-  rsvpMessage.textContent =
-    "Submit your details to save your RSVP and receive a confirmation email with a calendar invite.";
+function updateCalendarButton() {
+  selectedEventId = eventChoice.value;
+  calendarDownload.hidden = !events[selectedEventId];
 }
 
 function downloadCalendarInvite(event) {
